@@ -1,6 +1,23 @@
 <main class="login">
   <div class="login-imagem">
-    <img src="/login-praia.png" alt="Praia com mar azul" />
+    <img [src]="imagens[indiceAtual].src" [alt]="imagens[indiceAtual].alt" />
+
+    <button type="button" class="carrossel-btn anterior" (click)="imagemAnterior(); iniciarCarrossel()"
+      aria-label="Imagem anterior">
+      &#10094;
+    </button>
+
+    <button type="button" class="carrossel-btn proximo" (click)="proximaImagem(); iniciarCarrossel()"
+      aria-label="Próxima imagem">
+      &#10095;
+    </button>
+
+    <div class="carrossel-indicadores">
+      @for (img of imagens; track img.src; let i = $index) {
+      <button type="button" class="indicador" [class.ativo]="i === indiceAtual" (click)="selecionarImagem(i)"
+        [attr.aria-label]="'Ir para imagem ' + (i + 1)"></button>
+      }
+    </div>
   </div>
 
   <section class="login-formulario">
