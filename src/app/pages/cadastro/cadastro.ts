@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { finalize, of, switchMap } from 'rxjs';
@@ -21,6 +21,54 @@ export class CadastroComponent {
 
   readonly mensagem = signal('');
   readonly salvando = signal(false);
+
+  readonly imagens = [
+    { src: '/login-praia.png', alt: 'Praia com mar azul' },
+    { src: '/login-neve.jpg', alt: 'Conhecendo a neve' },
+    { src: '/login-montanhas.jpg', alt: 'Viagem inesquecível nas montanhas' },
+    { src: '/login-amigos.jpg', alt: 'Aquela viagem especial com os amigos' },
+    { src: '/login-casal.jpg', alt: 'A melhor vista com o seu amor' }
+  ];
+
+  readonly indiceAtual = signal(0);
+  private intervaloId: ReturnType<typeof setInterval> | null = null;
+
+  ngOnInit(): void {
+    this.iniciarCarrossel();
+  }
+
+  ngOnDestroy(): void {
+    this.pararCarrossel();
+  }
+
+  iniciarCarrossel(): void {
+    this.pararCarrossel();
+    this.intervaloId = setInterval(() => {
+      this.proximaImagem();
+    }, 4000);
+  }
+
+  pararCarrossel(): void {
+    if (this.intervaloId) {
+      clearInterval(this.intervaloId);
+      this.intervaloId = null;
+    }
+  }
+
+  proximaImagem(): void {
+    this.indiceAtual.update((atual) => (atual + 1) % this.imagens.length);
+  }
+
+  imagemAnterior(): void {
+    this.indiceAtual.update(
+      (atual) => (atual - 1 + this.imagens.length) % this.imagens.length,
+    );
+  }
+
+  selecionarImagem(indice: number): void {
+    this.indiceAtual.set(indice);
+    this.iniciarCarrossel();
+  }
 
   cadastrar(formularioValido: boolean | null): void {
     if (this.salvando()) return;
