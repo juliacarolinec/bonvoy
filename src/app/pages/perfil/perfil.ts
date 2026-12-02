@@ -35,7 +35,8 @@ export class PerfilComponent {
     });
 
     constructor() {
-        if (this.salvos.ids().length === 0) return;
+        if (!this.salvos.podeSalvar()) return;
+        this.salvos.carregar();
 
         this.carregandoSalvos.set(true);
 

@@ -30,6 +30,7 @@ export class DetalhesPacoteComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        this.salvos.carregar();
         const id = this.route.snapshot.paramMap.get('id');
 
         if (!id) {

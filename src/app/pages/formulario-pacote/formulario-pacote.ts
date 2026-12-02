@@ -41,6 +41,9 @@ const duracaoValida: ValidatorFn = ({ value }) => {
 
 const imagemValida: ValidatorFn = ({ value }) => {
   const texto = value.trim();
+  if (/^\/imagens\/pacotes\/[a-z0-9-]+\.(jpe?g|png|webp|avif)$/i.test(texto)) {
+    return null;
+  }
   const url = URL.canParse(texto) ? new URL(texto) : null;
   return url && /^https?:\/\//i.test(texto) && url.hostname ? null : { imagem: true };
 };

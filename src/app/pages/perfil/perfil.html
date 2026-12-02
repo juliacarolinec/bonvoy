@@ -16,6 +16,10 @@
     @if (pessoa.tipo === 'cliente') {
     <section aria-labelledby="titulo-salvos">
         <h2 id="titulo-salvos">Pacotes salvos</h2>
+        @if (salvos.erro()) {
+        <p role="alert">{{ salvos.erro() }}</p>
+        <button type="button" (click)="salvos.carregar()">Recarregar salvos</button>
+        }
         @if (carregandoSalvos()) {
         <p role="status">Carregando pacotes salvos...</p>
         } @else if (erroSalvos()) {

@@ -184,13 +184,13 @@
 
             <div class="formulario-largura-total">
               <label class="form-label" for="imagem"
-                >Imagem (URL) <span [hidden]="editando" aria-hidden="true">*</span></label
+                >Imagem <span [hidden]="editando" aria-hidden="true">*</span></label
               >
               <input
                 class="form-control"
                 id="imagem"
                 formControlName="imagem"
-                type="url"
+                type="text"
                 placeholder="Cole o link da imagem"
                 required
                 [class.is-invalid]="campoInvalido('imagem')"

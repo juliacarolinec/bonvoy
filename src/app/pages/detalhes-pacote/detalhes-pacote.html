@@ -51,7 +51,12 @@
           <strong>contato@bonvoy.example</strong>.
         </p>
         @if (salvos.podeSalvar()) {
-        <button type="button" (click)="salvos.alternar(viagem.id)">
+        @if (salvos.erro()) {
+        <p role="alert">{{ salvos.erro() }}</p>
+        <button type="button" (click)="salvos.carregar()">Recarregar salvos</button>
+        }
+
+        <button type="button" (click)="salvos.alternar(viagem.id)" [disabled]="salvos.ocupado() || !salvos.carregado()">
           {{ salvos.ids().includes(viagem.id) ? 'Remover dos salvos' : 'Salvar pacote' }}
         </button>
         }
