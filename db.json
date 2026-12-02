@@ -22,11 +22,12 @@
       "id": "k8AxaE5Q3X8"
     }
   ],
-   "pacotes": [
+  "pacotes": [
     {
       "id": "1",
       "titulo": "Fernando de Noronha",
       "destino": "Fernando de Noronha",
+      "continente": "América do Sul",
       "descricao": "Conheça as praias paradisíacas de Fernando de Noronha em um pacote com hospedagem, transporte e passeios.",
       "imagem": "/imagens/pacotes/FernandoDeNoronha.jpg",
       "preco": 4990,
@@ -38,6 +39,7 @@
       "id": "2",
       "titulo": "Grécia",
       "destino": "Grécia",
+      "continente": "Europa",
       "descricao": "Explore as ilhas gregas, as casas brancas e as paisagens à beira-mar.",
       "imagem": "/imagens/pacotes/Grecia.jpg",
       "preco": 9390,
@@ -49,6 +51,7 @@
       "id": "3",
       "titulo": "Londres",
       "destino": "Londres",
+      "continente": "Europa",
       "descricao": "Explore os principais pontos turísticos de Londres, como a Tower Bridge, o Big Ben e o Palácio de Buckingham.",
       "imagem": "/imagens/pacotes/Londres.jpg",
       "preco": 11490,
@@ -60,6 +63,7 @@
       "id": "4",
       "titulo": "Rio de Janeiro",
       "destino": "Rio de Janeiro",
+      "continente": "América do Sul",
       "descricao": "Aproveite as praias de Copacabana e Ipanema e visite o Cristo Redentor e o Pão de Açúcar.",
       "imagem": "/imagens/pacotes/RioDeJaneiro.jpg",
       "preco": 3290,
@@ -71,6 +75,7 @@
       "id": "5",
       "titulo": "Buenos Aires",
       "destino": "Buenos Aires",
+      "continente": "América do Sul",
       "descricao": "Conheça os bairros, cafés, praças e atrações culturais da capital argentina.",
       "imagem": "/imagens/pacotes/BuenosAires.jpg",
       "preco": 4290,
@@ -82,6 +87,7 @@
       "id": "6",
       "titulo": "Salvador",
       "destino": "Salvador",
+      "continente": "América do Sul",
       "descricao": "Visite o Pelourinho, conheça a cultura baiana e aproveite as praias da cidade.",
       "imagem": "/imagens/pacotes/Salvador.jpg",
       "preco": 2890,
@@ -93,6 +99,7 @@
       "id": "7",
       "titulo": "Paris",
       "destino": "Paris",
+      "continente": "Europa",
       "descricao": "Descubra os museus, monumentos e cafés da capital francesa, incluindo a Torre Eiffel.",
       "imagem": "/imagens/pacotes/Paris.jpg",
       "preco": 10490,
@@ -104,6 +111,7 @@
       "id": "8",
       "titulo": "Foz do Iguaçu",
       "destino": "Foz do Iguaçu",
+      "continente": "América do Sul",
       "descricao": "Conheça as Cataratas do Iguaçu, o Parque das Aves e outros pontos da região.",
       "imagem": "/imagens/pacotes/FozDoIguacu.avif",
       "preco": 2590,
@@ -115,6 +123,7 @@
       "id": "9",
       "titulo": "Orlando",
       "destino": "Orlando",
+      "continente": "América do Norte",
       "descricao": "Aproveite os parques temáticos e as atrações de Orlando em uma viagem em família.",
       "imagem": "/imagens/pacotes/Orlando.jpg",
       "preco": 12490,
@@ -126,20 +135,51 @@
       "id": "10",
       "titulo": "Maceió",
       "destino": "Maceió",
+      "continente": "América do Sul",
       "descricao": "Relaxe nas praias de águas claras e conheça as piscinas naturais da região.",
       "imagem": "/imagens/pacotes/Maceio.jpg",
       "preco": 3690,
       "duracao": 5,
       "hospedagem": "Hotel à beira-mar",
       "transporte": "Aéreo (ida e volta)"
-    }
-  ],
-  "pacotesSalvos": [
+    },
     {
-      "usuarioId": "k8AxaE5Q3X8",
-      "pacoteId": "2",
-      "id": "7_U-LJF8HZY"
+      "id": "11",
+      "titulo": "Japão",
+      "destino": "Tóquio, Japão",
+      "continente": "Ásia",
+      "descricao": "Conheça os bairros de Shibuya e Asakusa, visite o templo Sensō-ji e explore os mercados e restaurantes de Tóquio.",
+      "imagem": "/imagens/pacotes/Japao.jpg",
+      "preco": 14990,
+      "duracao": 8,
+      "hospedagem": "Hotel em Tóquio com café da manhã",
+      "transporte": "Aéreo (ida e volta)"
+    },
+    {
+      "id": "12",
+      "titulo": "Marrocos",
+      "destino": "Marrakech, Marrocos",
+      "continente": "África",
+      "descricao": "Explore os mercados da medina de Marrakech, visite o Jardim Majorelle e conheça as paisagens das montanhas do Atlas.",
+      "imagem": "/imagens/pacotes/Marrocos.jpg",
+      "preco": 8990,
+      "duracao": 6,
+      "hospedagem": "Riad em Marrakech com café da manhã",
+      "transporte": "Aéreo (ida e volta)"
+    },
+    {
+      "id": "13",
+      "titulo": "Costa Rica",
+      "destino": "La Fortuna, Costa Rica",
+      "continente": "América Central",
+      "descricao": "Explore as trilhas próximas ao vulcão Arenal, visite a cachoeira La Fortuna e relaxe nas águas termais da região.",
+      "imagem": "/imagens/pacotes/CostaRica.jpg",
+      "preco": 7490,
+      "duracao": 6,
+      "hospedagem": "Hotel em La Fortuna com café da manhã",
+      "transporte": "Aéreo (ida e volta) e traslado até La Fortuna"
     }
   ],
+  "pacotesSalvos": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

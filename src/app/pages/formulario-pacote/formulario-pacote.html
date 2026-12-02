@@ -2,230 +2,160 @@
   <h1 id="titulo-pagina">{{ editando ? 'Editar pacote' : 'Novo Pacote' }}</h1>
 
   @if (carregando()) {
-    <p role="status">Carregando pacote…</p>
+  <p role="status">Carregando pacote…</p>
   } @else if (erroCarregamento()) {
-    <p class="mensagem mensagem-erro" role="alert">{{ erroCarregamento() }}</p>
-    <a routerLink="/pacotes">Voltar aos pacotes</a>
+  <p class="mensagem mensagem-erro" role="alert">{{ erroCarregamento() }}</p>
+  <a routerLink="/pacotes">Voltar aos pacotes</a>
   } @else {
-    <form [formGroup]="formulario" (ngSubmit)="salvar()" novalidate>
-      <fieldset [disabled]="salvando()" [attr.aria-busy]="salvando()">
-        <div class="formulario-colunas">
-          <div class="formulario-coluna">
-            <div>
-              <label class="form-label" for="titulo"
-                >Título do pacote <span [hidden]="editando" aria-hidden="true">*</span></label
-              >
-              <input
-                class="form-control"
-                id="titulo"
-                formControlName="titulo"
-                type="text"
-                placeholder="Ex. Praias de Maceió"
-                required
-                [class.is-invalid]="campoInvalido('titulo')"
-                [attr.aria-invalid]="campoInvalido('titulo')"
-                [attr.aria-describedby]="campoInvalido('titulo') ? 'titulo-erro' : null"
-              />
-              <ng-container
-                *ngTemplateOutlet="
+  <form [formGroup]="formulario" (ngSubmit)="salvar()" novalidate>
+    <fieldset [disabled]="salvando()" [attr.aria-busy]="salvando()">
+      <div class="formulario-colunas">
+        <div class="formulario-coluna">
+          <div>
+            <label class="form-label" for="titulo">Título do pacote <span [hidden]="editando"
+                aria-hidden="true">*</span></label>
+            <input class="form-control" id="titulo" formControlName="titulo" type="text"
+              placeholder="Ex. Praias de Maceió" required [class.is-invalid]="campoInvalido('titulo')"
+              [attr.aria-invalid]="campoInvalido('titulo')"
+              [attr.aria-describedby]="campoInvalido('titulo') ? 'titulo-erro' : null" />
+            <ng-container *ngTemplateOutlet="
                   erroCampo;
                   context: { campo: 'titulo', mensagem: 'Informe o título do pacote.' }
-                "
-              />
-            </div>
-
-            <div>
-              <label class="form-label" for="destino"
-                >Destino <span [hidden]="editando" aria-hidden="true">*</span></label
-              >
-              <input
-                class="form-control"
-                id="destino"
-                formControlName="destino"
-                type="text"
-                placeholder="Ex. Maceió - AL"
-                required
-                [class.is-invalid]="campoInvalido('destino')"
-                [attr.aria-invalid]="campoInvalido('destino')"
-                [attr.aria-describedby]="campoInvalido('destino') ? 'destino-erro' : null"
-              />
-              <ng-container
-                *ngTemplateOutlet="
-                  erroCampo;
-                  context: { campo: 'destino', mensagem: 'Informe o destino.' }
-                "
-              />
-            </div>
-
-            <div>
-              <label class="form-label" for="descricao"
-                >Descrição <span [hidden]="editando" aria-hidden="true">*</span></label
-              >
-              <textarea
-                class="form-control"
-                id="descricao"
-                formControlName="descricao"
-                rows="4"
-                placeholder="Descreva o pacote"
-                required
-                [class.is-invalid]="campoInvalido('descricao')"
-                [attr.aria-invalid]="campoInvalido('descricao')"
-                [attr.aria-describedby]="campoInvalido('descricao') ? 'descricao-erro' : null"
-              ></textarea>
-              <ng-container
-                *ngTemplateOutlet="
-                  erroCampo;
-                  context: { campo: 'descricao', mensagem: 'Descreva o pacote.' }
-                "
-              />
-            </div>
+                " />
           </div>
 
-          <div class="formulario-coluna formulario-coluna-direita">
-            <div>
-              <label class="form-label" for="preco"
-                >Preço (R$) <span [hidden]="editando" aria-hidden="true">*</span></label
-              >
-              <input
-                class="form-control"
-                id="preco"
-                formControlName="preco"
-                type="text"
-                inputmode="decimal"
-                placeholder="Ex. 2.500,00"
-                required
-                [class.is-invalid]="campoInvalido('preco')"
-                [attr.aria-invalid]="campoInvalido('preco')"
-                [attr.aria-describedby]="campoInvalido('preco') ? 'preco-erro' : null"
-              />
-              <ng-container
-                *ngTemplateOutlet="
+          <div>
+            <label class="form-label" for="destino">Destino <span [hidden]="editando"
+                aria-hidden="true">*</span></label>
+            <input class="form-control" id="destino" formControlName="destino" type="text" placeholder="Ex. Maceió - AL"
+              required [class.is-invalid]="campoInvalido('destino')" [attr.aria-invalid]="campoInvalido('destino')"
+              [attr.aria-describedby]="campoInvalido('destino') ? 'destino-erro' : null" />
+            <ng-container *ngTemplateOutlet="
+                  erroCampo;
+                  context: { campo: 'destino', mensagem: 'Informe o destino.' }
+                " />
+          </div>
+
+          <div>
+            <label class="form-label" for="continente">Continente</label>
+            <select class="form-select" id="continente" formControlName="continente" required
+              [class.is-invalid]="campoInvalido('continente')" [attr.aria-invalid]="campoInvalido('continente')"
+              [attr.aria-describedby]="campoInvalido('continente') ? 'continente-erro' : null">
+              <option value="">Selecione o continente</option>
+              @for (continente of continentes; track continente) {
+              <option [value]="continente">{{ continente }}</option>
+              }
+            </select>
+
+            <ng-container
+              *ngTemplateOutlet="erroCampo; context: { campo: 'continente', mensagem: 'Selecione o continente.' }" />
+          </div>
+          <div>
+            <label class="form-label" for="descricao">Descrição <span [hidden]="editando"
+                aria-hidden="true">*</span></label>
+            <textarea class="form-control" id="descricao" formControlName="descricao" rows="4"
+              placeholder="Descreva o pacote" required [class.is-invalid]="campoInvalido('descricao')"
+              [attr.aria-invalid]="campoInvalido('descricao')"
+              [attr.aria-describedby]="campoInvalido('descricao') ? 'descricao-erro' : null"></textarea>
+            <ng-container *ngTemplateOutlet="
+                  erroCampo;
+                  context: { campo: 'descricao', mensagem: 'Descreva o pacote.' }
+                " />
+          </div>
+        </div>
+
+        <div class="formulario-coluna formulario-coluna-direita">
+          <div>
+            <label class="form-label" for="preco">Preço (R$) <span [hidden]="editando"
+                aria-hidden="true">*</span></label>
+            <input class="form-control" id="preco" formControlName="preco" type="text" inputmode="decimal"
+              placeholder="Ex. 2.500,00" required [class.is-invalid]="campoInvalido('preco')"
+              [attr.aria-invalid]="campoInvalido('preco')"
+              [attr.aria-describedby]="campoInvalido('preco') ? 'preco-erro' : null" />
+            <ng-container *ngTemplateOutlet="
                   erroCampo;
                   context: {
                     campo: 'preco',
                     mensagem: 'Informe um preço maior que zero em reais.',
                   }
-                "
-              />
-            </div>
+                " />
+          </div>
 
-            <div>
-              <label class="form-label" for="duracao"
-                >Duração (dias) <span [hidden]="editando" aria-hidden="true">*</span></label
-              >
-              <input
-                class="form-control"
-                id="duracao"
-                formControlName="duracao"
-                type="text"
-                inputmode="numeric"
-                placeholder="Ex. 5"
-                required
-                [class.is-invalid]="campoInvalido('duracao')"
-                [attr.aria-invalid]="campoInvalido('duracao')"
-                [attr.aria-describedby]="campoInvalido('duracao') ? 'duracao-erro' : null"
-              />
-              <ng-container
-                *ngTemplateOutlet="
+          <div>
+            <label class="form-label" for="duracao">Duração (dias) <span [hidden]="editando"
+                aria-hidden="true">*</span></label>
+            <input class="form-control" id="duracao" formControlName="duracao" type="text" inputmode="numeric"
+              placeholder="Ex. 5" required [class.is-invalid]="campoInvalido('duracao')"
+              [attr.aria-invalid]="campoInvalido('duracao')"
+              [attr.aria-describedby]="campoInvalido('duracao') ? 'duracao-erro' : null" />
+            <ng-container *ngTemplateOutlet="
                   erroCampo;
                   context: {
                     campo: 'duracao',
                     mensagem: 'Informe a duração em dias inteiros, maior que zero.',
                   }
-                "
-              />
-            </div>
+                " />
+          </div>
 
-            <div>
-              <label class="form-label" for="hospedagem"
-                >Hospedagem <span [hidden]="editando" aria-hidden="true">*</span></label
-              >
-              <input
-                class="form-control"
-                id="hospedagem"
-                formControlName="hospedagem"
-                type="text"
-                placeholder="Ex. Hotel incluso"
-                required
-                [class.is-invalid]="campoInvalido('hospedagem')"
-                [attr.aria-invalid]="campoInvalido('hospedagem')"
-                [attr.aria-describedby]="campoInvalido('hospedagem') ? 'hospedagem-erro' : null"
-              />
-              <ng-container
-                *ngTemplateOutlet="
+          <div>
+            <label class="form-label" for="hospedagem">Hospedagem <span [hidden]="editando"
+                aria-hidden="true">*</span></label>
+            <input class="form-control" id="hospedagem" formControlName="hospedagem" type="text"
+              placeholder="Ex. Hotel incluso" required [class.is-invalid]="campoInvalido('hospedagem')"
+              [attr.aria-invalid]="campoInvalido('hospedagem')"
+              [attr.aria-describedby]="campoInvalido('hospedagem') ? 'hospedagem-erro' : null" />
+            <ng-container *ngTemplateOutlet="
                   erroCampo;
                   context: { campo: 'hospedagem', mensagem: 'Informe a hospedagem.' }
-                "
-              />
-            </div>
+                " />
+          </div>
 
-            <div>
-              <label class="form-label" for="transporte"
-                >Transporte <span [hidden]="editando" aria-hidden="true">*</span></label
-              >
-              <input
-                class="form-control"
-                id="transporte"
-                formControlName="transporte"
-                type="text"
-                placeholder="Ex. Aéreo"
-                required
-                [class.is-invalid]="campoInvalido('transporte')"
-                [attr.aria-invalid]="campoInvalido('transporte')"
-                [attr.aria-describedby]="campoInvalido('transporte') ? 'transporte-erro' : null"
-              />
-              <ng-container
-                *ngTemplateOutlet="
+          <div>
+            <label class="form-label" for="transporte">Transporte <span [hidden]="editando"
+                aria-hidden="true">*</span></label>
+            <input class="form-control" id="transporte" formControlName="transporte" type="text" placeholder="Ex. Aéreo"
+              required [class.is-invalid]="campoInvalido('transporte')"
+              [attr.aria-invalid]="campoInvalido('transporte')"
+              [attr.aria-describedby]="campoInvalido('transporte') ? 'transporte-erro' : null" />
+            <ng-container *ngTemplateOutlet="
                   erroCampo;
                   context: { campo: 'transporte', mensagem: 'Informe o transporte.' }
-                "
-              />
-            </div>
+                " />
+          </div>
 
-            <div class="formulario-largura-total">
-              <label class="form-label" for="imagem"
-                >Imagem <span [hidden]="editando" aria-hidden="true">*</span></label
-              >
-              <input
-                class="form-control"
-                id="imagem"
-                formControlName="imagem"
-                type="text"
-                placeholder="Cole o link da imagem"
-                required
-                [class.is-invalid]="campoInvalido('imagem')"
-                [attr.aria-invalid]="campoInvalido('imagem')"
-                [attr.aria-describedby]="campoInvalido('imagem') ? 'imagem-erro' : null"
-              />
-              <ng-container
-                *ngTemplateOutlet="
+          <div class="formulario-largura-total">
+            <label class="form-label" for="imagem">Imagem <span [hidden]="editando" aria-hidden="true">*</span></label>
+            <input class="form-control" id="imagem" formControlName="imagem" type="text"
+              placeholder="Cole o link da imagem" required [class.is-invalid]="campoInvalido('imagem')"
+              [attr.aria-invalid]="campoInvalido('imagem')"
+              [attr.aria-describedby]="campoInvalido('imagem') ? 'imagem-erro' : null" />
+            <ng-container *ngTemplateOutlet="
                   erroCampo;
                   context: { campo: 'imagem', mensagem: 'Informe uma URL http ou https.' }
-                "
-              />
-            </div>
+                " />
+          </div>
 
-            @if (erroSalvar()) {
-              <div class="formulario-largura-total">
-                <p class="mensagem mensagem-erro" role="alert">{{ erroSalvar() }}</p>
-              </div>
-            }
+          @if (erroSalvar()) {
+          <div class="formulario-largura-total">
+            <p class="mensagem mensagem-erro" role="alert">{{ erroSalvar() }}</p>
+          </div>
+          }
 
-            <div class="formulario-largura-total formulario-acoes">
-              <a class="botao botao-cancelar" routerLink="/pacotes">Cancelar</a>
-              <button class="botao botao-salvar" type="submit">
-                {{ salvando() ? 'Salvando…' : editando ? 'Salvar alterações' : 'Salvar' }}
-              </button>
-            </div>
+          <div class="formulario-largura-total formulario-acoes">
+            <a class="botao botao-cancelar" routerLink="/pacotes">Cancelar</a>
+            <button class="botao botao-salvar" type="submit">
+              {{ salvando() ? 'Salvando…' : editando ? 'Salvar alterações' : 'Salvar' }}
+            </button>
           </div>
         </div>
-      </fieldset>
-    </form>
+      </div>
+    </fieldset>
+  </form>
   }
 </section>
 
 <ng-template #erroCampo let-campo="campo" let-mensagem="mensagem">
   @if (campoInvalido(campo)) {
-    <div class="campo-erro" [id]="campo + '-erro'">{{ mensagem }}</div>
+  <div class="campo-erro" [id]="campo + '-erro'">{{ mensagem }}</div>
   }
 </ng-template>

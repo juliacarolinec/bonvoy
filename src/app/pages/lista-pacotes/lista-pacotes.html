@@ -15,6 +15,51 @@
         </div>
     </header>
 
+    @if (pacotes().length > 0) {
+    <div class="filtros-pacotes">
+        <div class="filtro-continente">
+            <label for="filtro-continente">Continente</label>
+            <select id="filtro-continente" #filtroContinente [value]="continenteSelecionado"
+                (change)="continenteSelecionado = filtroContinente.value">
+                <option value="">Todos os continentes</option>
+                @for (continente of continentes; track continente) {
+                <option [value]="continente">{{ continente }}</option>
+                }
+            </select>
+        </div>
+
+        <fieldset class="filtro-preco">
+            <legend>Faixa de preço</legend>
+
+            <div class="valores-preco">
+                <label for="preco-minimo">Mínimo {{ formatoPreco.format(precoMinimo) }}</label>
+                <label for="preco-maximo">Máximo {{ formatoPreco.format(precoMaximo) }}</label>
+            </div>
+
+            <div class="faixa-precos">
+                <div class="trilho-precos" aria-hidden="true">
+                    <span [style.left.%]="percentualPreco(precoMinimo)"
+                        [style.right.%]="100 - percentualPreco(precoMaximo, 100)">
+                    </span>
+                </div>
+
+                <input id="preco-minimo" #controleMinimo type="range" step="0.01"
+                    [class.controle-acima]="precoMaximo === limitesPreco().maximo" [min]="limitesPreco().minimo"
+                    [max]="limitesPreco().maximo" [value]="precoMinimo"
+                    [disabled]="limitesPreco().minimo === limitesPreco().maximo"
+                    [attr.aria-valuetext]="formatoPreco.format(precoMinimo)"
+                    (input)="ajustarPreco(controleMinimo, 'minimo')" />
+
+                <input id="preco-maximo" #controleMaximo type="range" step="0.01" [min]="limitesPreco().minimo"
+                    [max]="limitesPreco().maximo" [value]="precoMaximo"
+                    [disabled]="limitesPreco().minimo === limitesPreco().maximo"
+                    [attr.aria-valuetext]="formatoPreco.format(precoMaximo)"
+                    (input)="ajustarPreco(controleMaximo, 'maximo')" />
+            </div>
+        </fieldset>
+    </div>
+    }
+
     @if (mensagemSucesso === 'Pacote cadastrado com sucesso.' ||
     mensagemSucesso === 'Alterações salvas com sucesso.') {
     <p class="mensagem" role="status">{{ mensagemSucesso }}</p>

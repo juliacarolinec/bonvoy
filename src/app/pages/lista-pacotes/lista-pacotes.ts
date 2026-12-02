@@ -1,6 +1,6 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
-import { Pacote } from '../../models/pacote';
+import { Pacote, CONTINENTES } from '../../models/pacote';
 import { PacoteService } from '../../services/pacote.service';
 import { SessaoEquipeService } from '../../services/sessao-equipe';
 
@@ -17,6 +17,8 @@ export class ListaPacotesComponent implements OnInit {
     readonly erro = signal('');
     protected readonly sessaoEquipe = inject(SessaoEquipeService);
     protected readonly mensagemSucesso = inject(Router).currentNavigation()?.extras.info;
+    protected readonly continentes = CONTINENTES;
+    protected continenteSelecionado = '';
 
     termoBusca = '';
 
@@ -25,12 +27,29 @@ export class ListaPacotesComponent implements OnInit {
         currency: 'BRL',
     });
 
+    private minimoEscolhido: number | null = null;
+    private maximoEscolhido: number | null = null;
+
+    protected readonly limitesPreco = computed(() => {
+        const precos = this.pacotes().map((pacote) => pacote.preco);
+
+        return precos.length
+            ? { minimo: Math.min(...precos), maximo: Math.max(...precos) }
+            : { minimo: 0, maximo: 0 };
+    });
+
     constructor(private pacoteService: PacoteService) { }
 
     get pacotesFiltrados(): Pacote[] {
         const destino = this.termoBusca.trim().toLowerCase();
+        const minimo = this.precoMinimo;
+        const maximo = this.precoMaximo;
+
         return this.pacotes().filter((pacote) =>
-            pacote.destino.toLowerCase().includes(destino)
+            pacote.destino.toLowerCase().includes(destino) &&
+            (!this.continenteSelecionado || pacote.continente === this.continenteSelecionado) &&
+            pacote.preco >= minimo &&
+            pacote.preco <= maximo
         );
     }
 
@@ -77,5 +96,33 @@ export class ListaPacotesComponent implements OnInit {
 
     voltarAoTopo(): void {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    protected get precoMinimo(): number {
+        return this.limitarPreco(this.minimoEscolhido ?? this.limitesPreco().minimo);
+    }
+
+    protected get precoMaximo(): number {
+        return this.limitarPreco(this.maximoEscolhido ?? this.limitesPreco().maximo);
+    }
+
+    private limitarPreco(valor: number): number {
+        const { minimo, maximo } = this.limitesPreco();
+        return Math.min(maximo, Math.max(minimo, valor));
+    }
+
+    protected ajustarPreco(campo: HTMLInputElement, ponta: 'minimo' | 'maximo'): void {
+        if (ponta === 'minimo') {
+            this.minimoEscolhido = Math.min(campo.valueAsNumber, this.precoMaximo);
+            campo.valueAsNumber = this.minimoEscolhido;
+        } else {
+            this.maximoEscolhido = Math.max(campo.valueAsNumber, this.precoMinimo);
+            campo.valueAsNumber = this.maximoEscolhido;
+        }
+    }
+
+    protected percentualPreco(valor: number, seIgual = 0): number {
+        const { minimo, maximo } = this.limitesPreco();
+        return maximo === minimo ? seIgual : (valor - minimo) * 100 / (maximo - minimo);
     }
 }
