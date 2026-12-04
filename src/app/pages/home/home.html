@@ -1,7 +1,73 @@
+<main class="home-pagina">
+  <section class="banner-aviao" aria-labelledby="titulo-home">
+    <div class="home-conteudo">
+      <h1 id="titulo-home">BonVoy</h1>
+      <a class="explorar-pacotes" routerLink="/pacotes">Explorar pacotes</a>
+    </div>
+  </section>
 
-<main class="home">
-  <div class="home-conteudo">
-    <h1>BonVoy</h1>
-    <a class="explorar-pacotes" routerLink="/pacotes">Explorar pacotes</a>
+  <div class="home-secoes">
+    <section #carrossel aria-labelledby="titulo-destaques">
+      <h2 id="titulo-destaques">Os pacotes mais escolhidos</h2>
+
+      @if (carregando()) {
+      <p role="status">Carregando pacotes em destaque...</p>
+      } @else if (erro()) {
+      <p role="alert">{{ erro() }}</p>
+      } @else if (destaques().length) {
+      <div class="carrossel-vitrine">
+        @if (destaques().length > 1) {
+        <button class="carrossel-seta carrossel-anterior" type="button" aria-label="Pacote anterior"
+          (click)="mover(-1)">
+          <span aria-hidden="true">‹</span>
+        </button>
+        }
+
+        <ul #trilho class="carrossel-trilho" aria-label="Pacotes em destaque">
+          @for (pacote of destaques(); track pacote.id) {
+          <li class="destaque-card">
+            <a [routerLink]="['/pacotes', pacote.id]">
+              <img [src]="pacote.imagem" alt="" loading="lazy" />
+              <div class="destaque-card-texto">
+                <h3>{{ pacote.titulo }}</h3>
+                <p>{{ pacote.duracao }} {{ pacote.duracao === 1 ? 'dia' : 'dias' }}</p>
+                <strong>{{ formatoPreco.format(pacote.preco) }}</strong>
+                <span class="destaque-detalhes">Ver detalhes ↗</span>
+              </div>
+            </a>
+          </li>
+          }
+        </ul>
+
+        @if (destaques().length > 1) {
+        <button class="carrossel-seta carrossel-proximo" type="button" aria-label="Próximo pacote" (click)="mover(1)">
+          <span aria-hidden="true">›</span>
+        </button>
+        }
+      </div>
+      } @else {
+      <p>Nenhum pacote em destaque no momento.</p>
+      }
+    </section>
+
+    <section class="home-motivos" aria-labelledby="titulo-motivos">
+      <div>
+        <h2 id="titulo-motivos">Por que escolher a BonVoy?</h2>
+        <p>
+          A BonVoy reúne pacotes com bom custo-benefício para você comparar o que está
+          incluso e encontrar uma viagem que combine com seus planos e seu orçamento.
+        </p>
+      </div>
+
+      <img class="home-motivos-logo" src="/logo-bonvoy.png" alt="" />
+    </section>
+
+    <section class="home-contato" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Entre em contato</h2>
+      <p>
+        Quer saber mais sobre um pacote? Escreva para
+        <strong>contato@bonvoy.example</strong>.
+      </p>
+    </section>
   </div>
 </main>
