@@ -1,0 +1,134 @@
+:host {
+    display: block;
+}
+
+section {
+    margin-top: 3rem;
+}
+
+h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.6rem, 4vw, 2.35rem);
+    line-height: 1.15;
+}
+
+.vitrine {
+    position: relative;
+}
+
+.vitrine-rolavel {
+    padding-inline: 1.5rem;
+}
+
+.cartoes {
+    --colunas: 3;
+    --espaco: 1rem;
+
+    display: grid;
+    grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+    gap: var(--espaco);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cartoes.com-rolagem {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% + var(--espaco)) / var(--colunas) - var(--espaco));
+    overflow: hidden;
+    scroll-snap-type: x mandatory;
+}
+
+.cartao {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #d7e2ef;
+    border-radius: 0.85rem;
+    background: #fff;
+    scroll-snap-align: start;
+    position: relative;
+}
+
+.cartao a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cartao a:focus-visible {
+    outline: 3px solid #355a86;
+    outline-offset: -3px;
+}
+
+.cartao img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.cartao-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.cartao h3,
+.cartao p {
+    margin: 0;
+}
+
+.ver-detalhes {
+    margin-top: auto;
+    padding: 0.5rem;
+    border: 1px solid #d7e2ef;
+    border-radius: 0.5rem;
+    color: #355a86;
+    font-weight: 700;
+    text-align: center;
+}
+
+.seta {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 1px solid #d7e2ef;
+    border-radius: 50%;
+    background: #fff;
+    color: #355a86;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.anterior {
+    left: 0;
+}
+
+.proxima {
+    right: 0;
+}
+
+@media (max-width: 800px) {
+    .cartoes {
+        --colunas: 2;
+    }
+}
+
+@media (max-width: 520px) {
+    .cartoes {
+        --colunas: 1;
+    }
+}

@@ -135,6 +135,29 @@
                 " />
           </div>
 
+          @if (editando) {
+          <div class="formulario-largura-total">
+            <label>
+              <input type="checkbox" formControlName="emPromocao" />
+              Colocar em promoção
+            </label>
+
+            @if (formulario.controls.emPromocao.value) {
+            <div>
+              <label class="form-label" for="preco-promocional">Preço promocional (R$)</label>
+              <input class="form-control" id="preco-promocional" formControlName="precoPromocional" type="text"
+                inputmode="decimal" placeholder="Ex. 3.990,00" aria-required="true" />
+            </div>
+
+            <div>
+              <label class="form-label" for="promocao-ate">Válida até</label>
+              <input class="form-control" id="promocao-ate" formControlName="promocaoAte" type="date" [min]="hoje"
+                aria-required="true" />
+            </div>
+            }
+          </div>
+          }
+
           @if (erroSalvar()) {
           <div class="formulario-largura-total">
             <p class="mensagem mensagem-erro" role="alert">{{ erroSalvar() }}</p>

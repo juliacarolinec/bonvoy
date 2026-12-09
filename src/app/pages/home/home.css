@@ -70,6 +70,7 @@
   border-radius: 0.85rem;
   background: #fff;
   scroll-snap-align: start;
+  position: relative;
 }
 
 .destaque-card a {

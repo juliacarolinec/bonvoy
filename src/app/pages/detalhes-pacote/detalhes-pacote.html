@@ -8,13 +8,17 @@
   } @else if (pacote(); as viagem) {
   <article class="detalhes-grade" aria-labelledby="titulo-viagem">
     <figure class="detalhes-foto">
+      <app-selo-promocao [pacote]="viagem" />
       <img [src]="viagem.imagem" [alt]="viagem.destino" />
     </figure>
 
     <div class="detalhes-painel">
       <header>
         <h2 id="titulo-viagem">{{ viagem.titulo }}</h2>
-        <p class="detalhes-preco">{{ formatoPreco.format(viagem.preco) }}</p>
+
+        <p class="detalhes-preco">
+          <app-preco-pacote [pacote]="viagem" [exibirValidade]="true" />
+        </p>
       </header>
 
       <dl class="detalhes-informacoes">
@@ -45,11 +49,13 @@
         <h3 id="titulo-descricao">Descrição</h3>
         <p>{{ viagem.descricao }}</p>
       </section>
+
       <div class="detalhes-acoes">
         <p class="detalhes-contato">
           Para mais informações sobre este pacote, entre em contato pelo e-mail
           <strong>contato@bonvoy.example</strong>.
         </p>
+
         @if (salvos.podeSalvar()) {
         @if (salvos.erro()) {
         <p role="alert">{{ salvos.erro() }}</p>

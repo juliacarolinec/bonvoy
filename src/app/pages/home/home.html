@@ -27,11 +27,14 @@
           @for (pacote of destaques(); track pacote.id) {
           <li class="destaque-card">
             <a [routerLink]="['/pacotes', pacote.id]">
+              <app-selo-promocao [pacote]="pacote" />
               <img [src]="pacote.imagem" alt="" loading="lazy" />
               <div class="destaque-card-texto">
                 <h3>{{ pacote.titulo }}</h3>
                 <p>{{ pacote.duracao }} {{ pacote.duracao === 1 ? 'dia' : 'dias' }}</p>
-                <strong>{{ formatoPreco.format(pacote.preco) }}</strong>
+                <p class="pacote-preco">
+                  <app-preco-pacote [pacote]="pacote" />
+                </p>
                 <span class="destaque-detalhes">Ver detalhes ↗</span>
               </div>
             </a>
@@ -49,7 +52,7 @@
       <p>Nenhum pacote em destaque no momento.</p>
       }
     </section>
-
+    <app-promocoes-home [pacotes]="catalogo()" />
     <section class="home-motivos" aria-labelledby="titulo-motivos">
       <div>
         <h2 id="titulo-motivos">Por que escolher a BonVoy?</h2>
@@ -58,7 +61,6 @@
           incluso e encontrar uma viagem que combine com seus planos e seu orçamento.
         </p>
       </div>
-
       <img class="home-motivos-logo" src="/logo-bonvoy.png" alt="" />
     </section>
 

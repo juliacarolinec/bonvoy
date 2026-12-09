@@ -91,6 +91,7 @@
     <div class="pacotes-grade">
         @for (pacote of pacotesFiltrados; track pacote.id) {
         <article class="pacote-card">
+            <app-selo-promocao [pacote]="pacote" />
             <img class="pacote-imagem" [src]="pacote.imagem" [alt]="pacote.destino" loading="lazy" />
 
             <div class="pacote-corpo">
@@ -100,7 +101,9 @@
                     {{ pacote.duracao }} {{ pacote.duracao === 1 ? 'dia' : 'dias' }}
                 </p>
 
-                <p class="pacote-preco">{{ formatoPreco.format(pacote.preco) }}</p>
+                <p class="pacote-preco">
+                    <app-preco-pacote [pacote]="pacote" />
+                </p>
 
                 <div class="pacote-acoes" [class.pacote-acoes-publicas]="!sessaoEquipe.ehEquipe()">
                     <a class="botao" [routerLink]="['/pacotes', pacote.id]"

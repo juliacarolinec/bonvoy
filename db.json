@@ -20,6 +20,13 @@
       "senha": "julia123",
       "tipo": "cliente",
       "id": "k8AxaE5Q3X8"
+    },
+    {
+      "nome": "Ana Paula",
+      "email": "anapa@gmail.com",
+      "senha": "123456",
+      "tipo": "cliente",
+      "id": "Opt5GxqrhDQ"
     }
   ],
   "pacotes": [
@@ -29,11 +36,12 @@
       "destino": "Fernando de Noronha",
       "regiao": "Brasil",
       "descricao": "Conheça as praias paradisíacas de Fernando de Noronha em um pacote com hospedagem, transporte e passeios.",
-      "imagem": "/imagens/pacotes/FernandoDeNoronha.jpg",
       "preco": 4990,
+      "promocao": null,
       "duracao": 5,
       "hospedagem": "Pousada inclusa",
-      "transporte": "Aéreo (ida e volta)"
+      "transporte": "Aéreo (ida e volta)",
+      "imagem": "/imagens/pacotes/FernandoDeNoronha.jpg"
     },
     {
       "id": "2",
@@ -65,11 +73,15 @@
       "destino": "Rio de Janeiro",
       "regiao": "Brasil",
       "descricao": "Aproveite as praias de Copacabana e Ipanema e visite o Cristo Redentor e o Pão de Açúcar.",
-      "imagem": "/imagens/pacotes/RioDeJaneiro.jpg",
       "preco": 3290,
+      "promocao": {
+        "preco": 1319.9,
+        "ate": "2026-12-11"
+      },
       "duracao": 4,
       "hospedagem": "Hotel em Copacabana",
-      "transporte": "Aéreo (ida e volta)"
+      "transporte": "Ônibus (Ida e volta)",
+      "imagem": "/imagens/pacotes/RioDeJaneiro.jpg"
     },
     {
       "id": "5",
@@ -125,11 +137,15 @@
       "destino": "Orlando",
       "regiao": "América do Norte",
       "descricao": "Aproveite os parques temáticos e as atrações de Orlando em uma viagem em família.",
-      "imagem": "/imagens/pacotes/Orlando.jpg",
       "preco": 12490,
+      "promocao": {
+        "preco": 11990,
+        "ate": "2026-12-16"
+      },
       "duracao": 7,
       "hospedagem": "Hotel próximo aos parques",
-      "transporte": "Aéreo (ida e volta)"
+      "transporte": "Aéreo (ida e volta)",
+      "imagem": "/imagens/pacotes/Orlando.jpg"
     },
     {
       "id": "10",
@@ -161,11 +177,15 @@
       "destino": "Marrakech, Marrocos",
       "regiao": "África",
       "descricao": "Explore os mercados da medina de Marrakech, visite o Jardim Majorelle e conheça as paisagens das montanhas do Atlas.",
-      "imagem": "/imagens/pacotes/Marrocos.jpg",
       "preco": 8990,
+      "promocao": {
+        "preco": 8390.9,
+        "ate": "2027-01-15"
+      },
       "duracao": 6,
       "hospedagem": "Riad em Marrakech com café da manhã",
-      "transporte": "Aéreo (ida e volta)"
+      "transporte": "Aéreo (ida e volta)",
+      "imagem": "/imagens/pacotes/Marrocos.jpg"
     },
     {
       "id": "13",
@@ -204,6 +224,22 @@
       "transporte": "Aéreo (ida e volta)"
     }
   ],
-  "pacotesSalvos": [],
+  "pacotesSalvos": [
+    {
+      "usuarioId": "k8AxaE5Q3X8",
+      "pacoteId": "3",
+      "id": "52438MQWfDU"
+    },
+    {
+      "usuarioId": "Opt5GxqrhDQ",
+      "pacoteId": "4",
+      "id": "WY8Wa39crW0"
+    },
+    {
+      "usuarioId": "Opt5GxqrhDQ",
+      "pacoteId": "2",
+      "id": "Qsh2qKElAig"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

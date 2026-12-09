@@ -8,6 +8,7 @@ import { catchError, finalize, map, of, switchMap, tap } from 'rxjs';
 import { DadosPacote, Pacote, Regiao, REGIOES } from '../../models/pacote';
 import { PacoteService } from '../../services/pacote.service';
 import { Router } from '@angular/router';
+import { dataLocal, dataValida, obterPromocaoAtiva } from '../../services/promocao';
 
 const formatoPreco = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
@@ -78,9 +79,18 @@ export class FormularioPacote {
     hospedagem: ['', campoObrigatorio],
     transporte: ['', campoObrigatorio],
     imagem: ['', [campoObrigatorio, imagemValida]],
+    emPromocao: false,
+    precoPromocional: '',
+    promocaoAte: '',
   });
 
   private id: string | null = null;
+
+  private precoAnterior: number | null = null;
+
+  protected get hoje(): string {
+    return dataLocal();
+  }
 
   constructor() {
     if (!this.editando) return;
@@ -114,7 +124,7 @@ export class FormularioPacote {
       });
   }
 
-  protected campoInvalido(campo: keyof DadosPacote): boolean {
+  protected campoInvalido(campo: keyof typeof this.formulario.controls): boolean {
     const controle = this.formulario.controls[campo];
     return controle.touched && controle.invalid;
   }
@@ -123,6 +133,7 @@ export class FormularioPacote {
     if (this.salvando() || this.carregando() || this.erroCarregamento()) return;
 
     this.erroSalvar.set('');
+
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
       return;
@@ -130,12 +141,38 @@ export class FormularioPacote {
 
     const valores = this.formulario.getRawValue();
     if (!valores.regiao) return;
+
+    const preco = lerPreco(valores.preco);
+    let promocao: Pacote['promocao'] = null;
+
+    if (this.editando && valores.emPromocao) {
+      const novoPreco = lerPreco(valores.precoPromocional);
+      const teto = Math.min(preco, this.precoAnterior ?? preco);
+
+      if (
+        !Number.isSafeInteger(Math.round(novoPreco * 100)) ||
+        novoPreco <= 0 ||
+        novoPreco >= teto
+      ) {
+        this.erroSalvar.set('O preço promocional deve ser maior que zero e menor que o preço original.');
+        return;
+      }
+
+      if (!dataValida(valores.promocaoAte) || valores.promocaoAte < this.hoje) {
+        this.erroSalvar.set('Informe uma data de término válida, a partir de hoje.');
+        return;
+      }
+
+      promocao = { preco: novoPreco, ate: valores.promocaoAte };
+    }
+
     const dados: DadosPacote = {
       titulo: valores.titulo.trim(),
       destino: valores.destino.trim(),
       regiao: valores.regiao,
       descricao: valores.descricao.trim(),
-      preco: lerPreco(valores.preco),
+      preco,
+      promocao,
       duracao: Number(valores.duracao.trim()),
       hospedagem: valores.hospedagem.trim(),
       transporte: valores.transporte.trim(),
@@ -143,9 +180,12 @@ export class FormularioPacote {
     };
 
     const id = this.id;
-    const requisicao = id === null ? this.pacotes.cadastrar(dados) : this.pacotes.editar(id, { id, ...dados });
+    const requisicao = id === null
+      ? this.pacotes.cadastrar(dados)
+      : this.pacotes.editar(id, { id, ...dados });
 
     this.salvando.set(true);
+
     requisicao.pipe(finalize(() => this.salvando.set(false))).subscribe({
       next: () => {
         if (id !== this.id) return;
@@ -164,12 +204,18 @@ export class FormularioPacote {
     });
   }
 
-  private preencher({ id, preco, duracao, regiao, ...dados }: Pacote): void {
+  private preencher({ id, preco, duracao, regiao, promocao, ...dados }: Pacote): void {
+    this.precoAnterior = preco;
+    const ativa = obterPromocaoAtiva({ preco, promocao });
+
     this.formulario.reset({
       ...dados,
       regiao: regiao ?? '',
       preco: formatoPreco.format(preco),
       duracao: String(duracao),
+      emPromocao: ativa !== null,
+      precoPromocional: ativa ? formatoPreco.format(ativa.preco) : '',
+      promocaoAte: ativa?.ate ?? '',
     });
   }
 }

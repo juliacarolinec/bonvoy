@@ -5,9 +5,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { Pacote } from '../../models/pacote';
 import { PacoteService } from '../../services/pacote.service';
 import { PacotesSalvosService } from '../../services/pacotes-salvos';
+import { PrecoPacoteComponent } from '../../components/preco-pacote';
 
 @Component({
-    imports: [RouterLink],
+    imports: [RouterLink, PrecoPacoteComponent],
     selector: 'app-perfil',
     standalone: true,
     templateUrl: './perfil.html',

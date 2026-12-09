@@ -3,13 +3,16 @@ import { Router, RouterLink } from '@angular/router';
 import { Pacote, REGIOES } from '../../models/pacote';
 import { PacoteService } from '../../services/pacote.service';
 import { SessaoEquipeService } from '../../services/sessao-equipe';
+import { PrecoPacoteComponent } from '../../components/preco-pacote';
+import { CalendarioPromocao, precoVigente } from '../../services/promocao';
+import { SeloPromocaoComponent } from '../../components/selo-promocao';
 
 type PontaPreco = 'minimo' | 'maximo';
 
 @Component({
     selector: 'app-lista-pacotes',
     standalone: true,
-    imports: [RouterLink],
+    imports: [RouterLink, PrecoPacoteComponent, SeloPromocaoComponent],
     templateUrl: './lista-pacotes.html',
     styleUrl: './lista-pacotes.css',
 })
@@ -22,6 +25,8 @@ export class ListaPacotesComponent implements OnInit {
     protected readonly mensagemSucesso = inject(Router).currentNavigation()?.extras.info;
     protected readonly regioes = REGIOES;
     protected regiaoSelecionada = '';
+
+    private readonly calendario = inject(CalendarioPromocao);
 
     termoBusca = '';
 
@@ -43,8 +48,8 @@ export class ListaPacotesComponent implements OnInit {
     };
 
     protected readonly limitesPreco = computed(() => {
-        const precos = this.pacotes().map((pacote) => pacote.preco);
-
+        const hoje = this.calendario.hoje();
+        const precos = this.pacotes().map((pacote) => precoVigente(pacote, hoje));
         return precos.length
             ? { minimo: Math.min(...precos), maximo: Math.max(...precos) }
             : { minimo: 0, maximo: 0 };
@@ -56,17 +61,20 @@ export class ListaPacotesComponent implements OnInit {
         const destino = this.termoBusca.trim().toLowerCase();
         const minimo = this.precoMinimo;
         const maximo = this.precoMaximo;
+        const hoje = this.calendario.hoje();
 
-        return this.pacotes().filter((pacote) =>
-            pacote.destino.toLowerCase().includes(destino) &&
-            (
-                !this.regiaoSelecionada ||
-                pacote.regiao === this.regiaoSelecionada ||
-                (this.regiaoSelecionada === 'América do Sul' && pacote.regiao === 'Brasil')
-            ) &&
-            pacote.preco >= minimo &&
-            pacote.preco <= maximo
-        );
+        return this.pacotes().filter((pacote) => {
+            const preco = precoVigente(pacote, hoje);
+
+            return pacote.destino.toLowerCase().includes(destino) &&
+                (
+                    !this.regiaoSelecionada ||
+                    pacote.regiao === this.regiaoSelecionada ||
+                    (this.regiaoSelecionada === 'América do Sul' && pacote.regiao === 'Brasil')
+                ) &&
+                preco >= minimo &&
+                preco <= maximo;
+        });
     }
 
     ngOnInit(): void {

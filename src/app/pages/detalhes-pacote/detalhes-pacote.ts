@@ -3,8 +3,11 @@ import { ActivatedRoute } from '@angular/router';
 import { Pacote } from '../../models/pacote';
 import { PacoteService } from '../../services/pacote.service';
 import { PacotesSalvosService } from '../../services/pacotes-salvos';
+import { PrecoPacoteComponent } from '../../components/preco-pacote';
+import { SeloPromocaoComponent } from '../../components/selo-promocao';
 
 @Component({
+    imports: [PrecoPacoteComponent, SeloPromocaoComponent],
     selector: 'app-detalhes-pacote',
     standalone: true,
     templateUrl: './detalhes-pacote.html',

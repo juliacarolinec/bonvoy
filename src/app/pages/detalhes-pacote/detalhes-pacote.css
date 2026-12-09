@@ -38,6 +38,7 @@ h1 {
   overflow: hidden;
   border-radius: 0.85rem;
   background: #edf2f7;
+  position: relative;
 }
 
 .detalhes-foto img {

@@ -4,11 +4,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { interval } from 'rxjs';
 import type { Pacote } from '../../models/pacote';
 import { PacoteService } from '../../services/pacote.service';
+import { PrecoPacoteComponent } from '../../components/preco-pacote';
+import { PromocoesHomeComponent } from '../../components/promocoes-home';
+import { SeloPromocaoComponent } from '../../components/selo-promocao';
 
 const IDS_DESTAQUE = ['1', '11', '2', '12', '13', '7'];
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, PrecoPacoteComponent, PromocoesHomeComponent, SeloPromocaoComponent],
   selector: 'app-home',
   standalone: true,
   templateUrl: './home.html',
@@ -20,6 +23,7 @@ export class HomeComponent {
   private readonly carrossel = viewChild<ElementRef<HTMLElement>>('carrossel');
   private readonly trilho = viewChild<ElementRef<HTMLElement>>('trilho');
   private readonly movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  protected readonly catalogo = signal<Pacote[]>([]);
 
   protected readonly destaques = signal<Pacote[]>([]);
   protected readonly carregando = signal(true);
@@ -40,6 +44,7 @@ export class HomeComponent {
           .filter((pacote): pacote is Pacote => pacote !== undefined);
         const restantes = pacotes.filter((pacote) => !IDS_DESTAQUE.includes(pacote.id));
 
+        this.catalogo.set(pacotes);
         this.destaques.set([...selecionados, ...restantes].slice(0, 6));
         this.carregando.set(false);
       },

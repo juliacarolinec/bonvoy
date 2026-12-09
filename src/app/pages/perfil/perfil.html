@@ -32,8 +32,10 @@
             @for (pacote of pacotesSalvos(); track pacote.id) {
             <li class="pacote-salvo">
                 <a [routerLink]="['/pacotes', pacote.id]">{{ pacote.titulo }}</a>
-                <p> {{ formatoPreco.format(pacote.preco) }}
-                    | {{ pacote.duracao }} {{ pacote.duracao === 1 ? 'dia' : 'dias' }}</p>
+                <p class="pacote-preco">
+                    <app-preco-pacote [pacote]="pacote" />
+                    <span> | {{ pacote.duracao }} {{ pacote.duracao === 1 ? 'dia' : 'dias' }}</span>
+                </p>
                 <button class="botao-remover" type="button" (click)="salvos.alternar(pacote.id)"
                     [attr.aria-label]="'Remover ' + pacote.titulo + ' dos salvos'">
                     Remover
