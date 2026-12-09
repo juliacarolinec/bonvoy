@@ -37,18 +37,18 @@
           </div>
 
           <div>
-            <label class="form-label" for="continente">Continente</label>
-            <select class="form-select" id="continente" formControlName="continente" required
-              [class.is-invalid]="campoInvalido('continente')" [attr.aria-invalid]="campoInvalido('continente')"
-              [attr.aria-describedby]="campoInvalido('continente') ? 'continente-erro' : null">
-              <option value="">Selecione o continente</option>
-              @for (continente of continentes; track continente) {
-              <option [value]="continente">{{ continente }}</option>
+            <label class="form-label" for="regiao">Região</label>
+            <select class="form-select" id="regiao" formControlName="regiao" required
+              [class.is-invalid]="campoInvalido('regiao')" [attr.aria-invalid]="campoInvalido('regiao')"
+              [attr.aria-describedby]="campoInvalido('regiao') ? 'regiao-erro' : null">
+              <option value="">Selecione a região</option>
+              @for (regiao of regioes; track regiao) {
+              <option [value]="regiao">{{ regiao }}</option>
               }
             </select>
 
             <ng-container
-              *ngTemplateOutlet="erroCampo; context: { campo: 'continente', mensagem: 'Selecione o continente.' }" />
+              *ngTemplateOutlet="erroCampo; context: { campo: 'regiao', mensagem: 'Selecione a região.' }" />
           </div>
           <div>
             <label class="form-label" for="descricao">Descrição <span [hidden]="editando"

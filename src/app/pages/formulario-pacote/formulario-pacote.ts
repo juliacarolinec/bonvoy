@@ -5,7 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, finalize, map, of, switchMap, tap } from 'rxjs';
-import { DadosPacote, Pacote, Continente, CONTINENTES } from '../../models/pacote';
+import { DadosPacote, Pacote, Regiao, REGIOES } from '../../models/pacote';
 import { PacoteService } from '../../services/pacote.service';
 import { Router } from '@angular/router';
 
@@ -66,12 +66,12 @@ export class FormularioPacote {
   protected readonly salvando = signal(false);
   protected readonly erroSalvar = signal('');
 
-  protected readonly continentes = CONTINENTES;
+  protected readonly regioes = REGIOES;
 
   protected readonly formulario = this.fb.group({
     titulo: ['', campoObrigatorio],
     destino: ['', campoObrigatorio],
-    continente: this.fb.control<Continente | ''>('', campoObrigatorio),
+    regiao: this.fb.control<Regiao | ''>('', campoObrigatorio),
     descricao: ['', campoObrigatorio],
     preco: ['', [campoObrigatorio, precoValido]],
     duracao: ['', [campoObrigatorio, duracaoValida]],
@@ -129,11 +129,11 @@ export class FormularioPacote {
     }
 
     const valores = this.formulario.getRawValue();
-    if (!valores.continente) return;
+    if (!valores.regiao) return;
     const dados: DadosPacote = {
       titulo: valores.titulo.trim(),
       destino: valores.destino.trim(),
-      continente: valores.continente,
+      regiao: valores.regiao,
       descricao: valores.descricao.trim(),
       preco: lerPreco(valores.preco),
       duracao: Number(valores.duracao.trim()),
@@ -164,10 +164,10 @@ export class FormularioPacote {
     });
   }
 
-  private preencher({ id, preco, duracao, continente, ...dados }: Pacote): void {
+  private preencher({ id, preco, duracao, regiao, ...dados }: Pacote): void {
     this.formulario.reset({
       ...dados,
-      continente: continente ?? '',
+      regiao: regiao ?? '',
       preco: formatoPreco.format(preco),
       duracao: String(duracao),
     });

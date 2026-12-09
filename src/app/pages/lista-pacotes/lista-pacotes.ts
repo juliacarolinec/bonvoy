@@ -1,8 +1,10 @@
-import { Component, inject, OnInit, signal, computed } from '@angular/core';
-import { RouterLink, Router } from '@angular/router';
-import { Pacote, CONTINENTES } from '../../models/pacote';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { Pacote, REGIOES } from '../../models/pacote';
 import { PacoteService } from '../../services/pacote.service';
 import { SessaoEquipeService } from '../../services/sessao-equipe';
+
+type PontaPreco = 'minimo' | 'maximo';
 
 @Component({
     selector: 'app-lista-pacotes',
@@ -15,10 +17,11 @@ export class ListaPacotesComponent implements OnInit {
     readonly pacotes = signal<Pacote[]>([]);
     readonly carregando = signal(true);
     readonly erro = signal('');
+
     protected readonly sessaoEquipe = inject(SessaoEquipeService);
     protected readonly mensagemSucesso = inject(Router).currentNavigation()?.extras.info;
-    protected readonly continentes = CONTINENTES;
-    protected continenteSelecionado = '';
+    protected readonly regioes = REGIOES;
+    protected regiaoSelecionada = '';
 
     termoBusca = '';
 
@@ -27,8 +30,17 @@ export class ListaPacotesComponent implements OnInit {
         currency: 'BRL',
     });
 
+    private readonly formatoNumero = new Intl.NumberFormat('pt-BR', {
+        maximumFractionDigits: 2,
+    });
+
     private minimoEscolhido: number | null = null;
     private maximoEscolhido: number | null = null;
+
+    private readonly precosEmEdicao: Record<PontaPreco, string | null> = {
+        minimo: null,
+        maximo: null,
+    };
 
     protected readonly limitesPreco = computed(() => {
         const precos = this.pacotes().map((pacote) => pacote.preco);
@@ -47,7 +59,11 @@ export class ListaPacotesComponent implements OnInit {
 
         return this.pacotes().filter((pacote) =>
             pacote.destino.toLowerCase().includes(destino) &&
-            (!this.continenteSelecionado || pacote.continente === this.continenteSelecionado) &&
+            (
+                !this.regiaoSelecionada ||
+                pacote.regiao === this.regiaoSelecionada ||
+                (this.regiaoSelecionada === 'América do Sul' && pacote.regiao === 'Brasil')
+            ) &&
             pacote.preco >= minimo &&
             pacote.preco <= maximo
         );
@@ -73,6 +89,7 @@ export class ListaPacotesComponent implements OnInit {
 
     excluir(pacote: Pacote): void {
         if (!this.sessaoEquipe.ehEquipe()) return;
+
         const confirmou = window.confirm(
             `Deseja excluir o pacote "${pacote.titulo}"?`
         );
@@ -111,7 +128,7 @@ export class ListaPacotesComponent implements OnInit {
         return Math.min(maximo, Math.max(minimo, valor));
     }
 
-    protected ajustarPreco(campo: HTMLInputElement, ponta: 'minimo' | 'maximo'): void {
+    protected ajustarPreco(campo: HTMLInputElement, ponta: PontaPreco): void {
         if (ponta === 'minimo') {
             this.minimoEscolhido = Math.min(campo.valueAsNumber, this.precoMaximo);
             campo.valueAsNumber = this.minimoEscolhido;
@@ -119,6 +136,63 @@ export class ListaPacotesComponent implements OnInit {
             this.maximoEscolhido = Math.max(campo.valueAsNumber, this.precoMinimo);
             campo.valueAsNumber = this.maximoEscolhido;
         }
+
+        this.precosEmEdicao[ponta] = null;
+    }
+
+    protected textoPreco(ponta: PontaPreco): string {
+        const valor = ponta === 'minimo' ? this.precoMinimo : this.precoMaximo;
+        return this.precosEmEdicao[ponta] ?? this.formatoNumero.format(valor);
+    }
+
+    protected formatarPrecoDigitado(campo: HTMLInputElement, ponta: PontaPreco): void {
+        const original = campo.value;
+        const posicaoOriginal = campo.selectionStart ?? original.length;
+        const caracteresAntes = original.slice(0, posicaoOriginal)
+            .replace(/[^\d,]/g, '').length;
+
+        const [inteiro, decimal] = original.split(',');
+        const digitos = inteiro.replace(/\D/g, '');
+        const comMilhar = digitos.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        const centavos = decimal === undefined
+            ? ''
+            : ',' + decimal.replace(/\D/g, '').slice(0, 2);
+        const formatado = comMilhar + centavos;
+
+        this.precosEmEdicao[ponta] = formatado;
+        if (formatado === original) return;
+
+        campo.value = formatado;
+
+        let posicao = 0;
+        let caracteres = 0;
+        while (posicao < formatado.length && caracteres < caracteresAntes) {
+            if (formatado[posicao] !== '.') caracteres++;
+            posicao++;
+        }
+
+        campo.setSelectionRange(posicao, posicao);
+    }
+
+    protected aplicarPrecoDigitado(campo: HTMLInputElement, ponta: PontaPreco): void {
+        const digitado = this.precosEmEdicao[ponta];
+        if (digitado === null) return;
+
+        const texto = digitado.replace(/\./g, '').replace(',', '.');
+        const valor = texto ? Number(texto) : NaN;
+
+        if (ponta === 'minimo') {
+            this.minimoEscolhido = Number.isFinite(valor)
+                ? this.limitarPreco(Math.min(this.precoMaximo, valor))
+                : null;
+        } else {
+            this.maximoEscolhido = Number.isFinite(valor)
+                ? this.limitarPreco(Math.max(this.precoMinimo, valor))
+                : null;
+        }
+
+        this.precosEmEdicao[ponta] = null;
+        campo.value = this.textoPreco(ponta);
     }
 
     protected percentualPreco(valor: number, seIgual = 0): number {

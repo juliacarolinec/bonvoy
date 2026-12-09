@@ -1,4 +1,5 @@
-export const CONTINENTES = [
+export const REGIOES = [
+  'Brasil',
   'América do Sul',
   'América do Norte',
   'América Central',
@@ -7,13 +8,13 @@ export const CONTINENTES = [
   'África',
 ] as const;
 
-export type Continente = (typeof CONTINENTES)[number];
+export type Regiao = (typeof REGIOES)[number];
 
 export interface Pacote {
     id: string;
     titulo: string;
     destino: string;
-    continente?: Continente;
+    regiao?: Regiao;
     descricao: string;
     imagem: string;
     preco: number;

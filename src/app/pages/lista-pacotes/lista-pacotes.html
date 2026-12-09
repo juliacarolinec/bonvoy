@@ -16,48 +16,64 @@
     </header>
 
     @if (pacotes().length > 0) {
-    <div class="filtros-pacotes">
-        <div class="filtro-continente">
-            <label for="filtro-continente">Continente</label>
-            <select id="filtro-continente" #filtroContinente [value]="continenteSelecionado"
-                (change)="continenteSelecionado = filtroContinente.value">
-                <option value="">Todos os continentes</option>
-                @for (continente of continentes; track continente) {
-                <option [value]="continente">{{ continente }}</option>
-                }
-            </select>
-        </div>
-
-        <fieldset class="filtro-preco">
-            <legend>Faixa de preço</legend>
-
-            <div class="valores-preco">
-                <label for="preco-minimo">Mínimo {{ formatoPreco.format(precoMinimo) }}</label>
-                <label for="preco-maximo">Máximo {{ formatoPreco.format(precoMaximo) }}</label>
+    <details class="painel-filtros">
+        <summary>Filtros</summary>
+        <div class="filtros-pacotes">
+            <div class="filtro-regiao">
+                <label for="filtro-regiao">Região</label>
+                <select id="filtro-regiao" #filtroRegiao [value]="regiaoSelecionada"
+                    (change)="regiaoSelecionada = filtroRegiao.value">
+                    <option value="">Todas as regiões</option>
+                    @for (regiao of regioes; track regiao) {
+                    <option [value]="regiao">{{ regiao }}</option>
+                    }
+                </select>
             </div>
 
-            <div class="faixa-precos">
-                <div class="trilho-precos" aria-hidden="true">
-                    <span [style.left.%]="percentualPreco(precoMinimo)"
-                        [style.right.%]="100 - percentualPreco(precoMaximo, 100)">
-                    </span>
+            <fieldset class="filtro-preco">
+                <legend>Faixa de preço</legend>
+
+                <div class="valores-preco">
+                    <div class="valor-preco">
+                        <label for="valor-minimo">Mínimo (R$)</label>
+                        <input id="valor-minimo" #valorMinimo type="text" inputmode="decimal"
+                            [value]="textoPreco('minimo')" (input)="formatarPrecoDigitado(valorMinimo, 'minimo')"
+                            (blur)="aplicarPrecoDigitado(valorMinimo, 'minimo')"
+                            (keydown.enter)="aplicarPrecoDigitado(valorMinimo, 'minimo')" />
+                    </div>
+
+                    <div class="valor-preco">
+                        <label for="valor-maximo">Máximo (R$)</label>
+                        <input id="valor-maximo" #valorMaximo type="text" inputmode="decimal"
+                            [value]="textoPreco('maximo')" (input)="formatarPrecoDigitado(valorMaximo, 'maximo')"
+                            (blur)="aplicarPrecoDigitado(valorMaximo, 'maximo')"
+                            (keydown.enter)="aplicarPrecoDigitado(valorMaximo, 'maximo')" />
+                    </div>
                 </div>
 
-                <input id="preco-minimo" #controleMinimo type="range" step="0.01"
-                    [class.controle-acima]="precoMaximo === limitesPreco().maximo" [min]="limitesPreco().minimo"
-                    [max]="limitesPreco().maximo" [value]="precoMinimo"
-                    [disabled]="limitesPreco().minimo === limitesPreco().maximo"
-                    [attr.aria-valuetext]="formatoPreco.format(precoMinimo)"
-                    (input)="ajustarPreco(controleMinimo, 'minimo')" />
+                <div class="faixa-precos">
+                    <div class="trilho-precos" aria-hidden="true">
+                        <span [style.left.%]="percentualPreco(precoMinimo)"
+                            [style.right.%]="100 - percentualPreco(precoMaximo, 100)">
+                        </span>
+                    </div>
 
-                <input id="preco-maximo" #controleMaximo type="range" step="0.01" [min]="limitesPreco().minimo"
-                    [max]="limitesPreco().maximo" [value]="precoMaximo"
-                    [disabled]="limitesPreco().minimo === limitesPreco().maximo"
-                    [attr.aria-valuetext]="formatoPreco.format(precoMaximo)"
-                    (input)="ajustarPreco(controleMaximo, 'maximo')" />
-            </div>
-        </fieldset>
-    </div>
+                    <input id="preco-minimo" #controleMinimo type="range" step="0.01" aria-label="Preço mínimo na barra"
+                        [class.controle-acima]="precoMaximo === limitesPreco().maximo" [min]="limitesPreco().minimo"
+                        [max]="limitesPreco().maximo" [value]="precoMinimo"
+                        [disabled]="limitesPreco().minimo === limitesPreco().maximo"
+                        [attr.aria-valuetext]="formatoPreco.format(precoMinimo)"
+                        (input)="ajustarPreco(controleMinimo, 'minimo')" />
+
+                    <input id="preco-maximo" #controleMaximo type="range" step="0.01" aria-label="Preço máximo na barra"
+                        [min]="limitesPreco().minimo" [max]="limitesPreco().maximo" [value]="precoMaximo"
+                        [disabled]="limitesPreco().minimo === limitesPreco().maximo"
+                        [attr.aria-valuetext]="formatoPreco.format(precoMaximo)"
+                        (input)="ajustarPreco(controleMaximo, 'maximo')" />
+                </div>
+            </fieldset>
+        </div>
+    </details>
     }
 
     @if (mensagemSucesso === 'Pacote cadastrado com sucesso.' ||
