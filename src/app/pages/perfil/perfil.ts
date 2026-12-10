@@ -6,6 +6,7 @@ import type { Pacote } from '../../models/pacote';
 import { PacoteService } from '../../services/pacote.service';
 import { PacotesSalvosService } from '../../services/pacotes-salvos';
 import { PrecoPacoteComponent } from '../../components/preco-pacote';
+import { CalendarioPromocao, obterPromocaoAtiva } from '../../services/promocao';
 
 @Component({
     imports: [RouterLink, PrecoPacoteComponent],
@@ -19,6 +20,7 @@ export class PerfilComponent {
     private readonly router = inject(Router);
     private readonly pacotes = inject(PacoteService);
     protected readonly salvos = inject(PacotesSalvosService);
+    private readonly calendario = inject(CalendarioPromocao);
 
     protected readonly usuario = this.sessao.usuario;
     private readonly catalogo = signal<Pacote[]>([]);
@@ -51,6 +53,10 @@ export class PerfilComponent {
                 this.carregandoSalvos.set(false);
             },
         });
+    }
+
+    protected promocaoAtiva(pacote: Pacote) {
+        return obterPromocaoAtiva(pacote, this.calendario.hoje());
     }
 
     protected sair(): void {

@@ -1,37 +1,35 @@
 @if (ofertas().length > 0) {
-  <section aria-labelledby="titulo-promocoes">
-    <h2 id="titulo-promocoes">Promoções imperdíveis</h2>
+<section aria-labelledby="titulo-promocoes">
+  <h2 id="titulo-promocoes">Promoções imperdíveis</h2>
 
-    <div class="vitrine" [class.vitrine-rolavel]="podeRolar()">
-      @if (podeRolar()) {
-        <button class="seta anterior" type="button"
-          aria-label="Promoção anterior" (click)="mover(-1)">‹</button>
+  <div class="vitrine" [class.vitrine-rolavel]="podeRolar()">
+    @if (podeRolar()) {
+    <button class="seta anterior" type="button" aria-label="Promoção anterior" (click)="mover(-1)">‹</button>
+    }
+
+    <ul #trilho class="cartoes" [class.com-rolagem]="podeRolar()">
+      @for (pacote of ofertas(); track pacote.id) {
+      <li class="cartao">
+        <a [routerLink]="['/pacotes', pacote.id]">
+          <app-selo-promocao [pacote]="pacote" />
+          <img [src]="pacote.imagem" alt="" loading="lazy" />
+
+          <div class="cartao-conteudo">
+            <h3>{{ pacote.titulo }}</h3>
+            <p>{{ pacote.duracao }} {{ pacote.duracao === 1 ? 'dia' : 'dias' }}</p>
+
+            <app-preco-pacote [pacote]="pacote" [exibirValidade]="true" [exibirParcelas]="true" />
+
+            <span class="ver-detalhes">Ver detalhes ↗</span>
+          </div>
+        </a>
+      </li>
       }
+    </ul>
 
-      <ul #trilho class="cartoes" [class.com-rolagem]="podeRolar()">
-        @for (pacote of ofertas(); track pacote.id) {
-          <li class="cartao">
-            <a [routerLink]="['/pacotes', pacote.id]">
-              <app-selo-promocao [pacote]="pacote" />
-              <img [src]="pacote.imagem" alt="" loading="lazy" />
-
-              <div class="cartao-conteudo">
-                <h3>{{ pacote.titulo }}</h3>
-                <p>{{ pacote.duracao }} {{ pacote.duracao === 1 ? 'dia' : 'dias' }}</p>
-
-                <app-preco-pacote [pacote]="pacote" [exibirValidade]="true" />
-
-                <span class="ver-detalhes">Ver detalhes ↗</span>
-              </div>
-            </a>
-          </li>
-        }
-      </ul>
-
-      @if (podeRolar()) {
-        <button class="seta proxima" type="button"
-          aria-label="Próxima promoção" (click)="mover(1)">›</button>
-      }
-    </div>
-  </section>
+    @if (podeRolar()) {
+    <button class="seta proxima" type="button" aria-label="Próxima promoção" (click)="mover(1)">›</button>
+    }
+  </div>
+</section>
 }

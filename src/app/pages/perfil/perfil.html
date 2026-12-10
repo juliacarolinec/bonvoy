@@ -33,9 +33,14 @@
             <li class="pacote-salvo">
                 <a [routerLink]="['/pacotes', pacote.id]">{{ pacote.titulo }}</a>
                 <p class="pacote-preco">
-                    <app-preco-pacote [pacote]="pacote" />
+                    <app-preco-pacote [pacote]="pacote" [somentePromocional]="true" />
                     <span> | {{ pacote.duracao }} {{ pacote.duracao === 1 ? 'dia' : 'dias' }}</span>
                 </p>
+                @if (promocaoAtiva(pacote); as oferta) {
+                <span class="validade-promocao">
+                    Promoção válida até {{ oferta.ate.split('-').reverse().join('/') }}
+                </span>
+                }
                 <button class="botao-remover" type="button" (click)="salvos.alternar(pacote.id)"
                     [attr.aria-label]="'Remover ' + pacote.titulo + ' dos salvos'">
                     Remover

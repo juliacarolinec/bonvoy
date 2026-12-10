@@ -33,7 +33,7 @@
                 <h3>{{ pacote.titulo }}</h3>
                 <p>{{ pacote.duracao }} {{ pacote.duracao === 1 ? 'dia' : 'dias' }}</p>
                 <p class="pacote-preco">
-                  <app-preco-pacote [pacote]="pacote" />
+                  <app-preco-pacote [pacote]="pacote" [exibirParcelas]="true" [reservarEspaco]="true" />
                 </p>
                 <span class="destaque-detalhes">Ver detalhes ↗</span>
               </div>
